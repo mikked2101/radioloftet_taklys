@@ -1,0 +1,3 @@
+Avduking.pgm
+DoubleSpinner.pgm
+Bubbles.pgm

@@ -1,0 +1,4 @@
+WavingFlag.pgm
+NorwayLetters.pgm
+NorwaySnake.pgm
+NorwaySpinner.pgm
