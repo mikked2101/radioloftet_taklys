@@ -1,12 +1,3 @@
-# darkness
-
-Darkness is a utility program used for making the LED sign for the culture festival UKA in Trondheim, Norway. 
-It was developed by Lysreklamen, UKA-15 which was named Lurifax. The project was closed source until the revealing of UKA-15's name, Lurifax, on October the 1.st 2015.
-
-Darkness is written in Java and was written as a replacement for an older simulator named Luminance.
-
-For UKA-21 a new browser based simulator was developed, and the simulator part of darkness was removed. The sequence generation part of the project remains.
-
 ## Requirements
 
 ### Windows Subsystem for Linux
@@ -47,22 +38,6 @@ We are now ready to run the SVG parser and the sequence generator. The first par
 ./gradlew generator:run --args="uka23 RandiGradi ../sequences"
 ```
 
-### Docker
-
-Using `websim` for developing new sequences requires `docker` to be installed on the development machine. On Linux, run:
-
-```
-sudo apt install docker
-```
-
-On Windows, after installing WSL, follow [these instructions to install Docker on WSL](https://docs.docker.com/desktop/features/wsl/). Afterwards, follow the [post-installation steps](https://docs.docker.com/engine/install/linux-postinstall/) - most likely, it is enough to run:
-
-```
-sudo usermod -aG docker $USER
-```
-
-and close and restart the WSL terminal ("Ubuntu").
-
 ### Python
 
 Install Python 3. The second command is optional, but lets you run `python` instead of `python3`.
@@ -79,42 +54,6 @@ sudo apt install pip
 sudo pip install -r requirements.txt
 sudo apt install python3-websockets
 ```
-
-### Websim and the development mode of pgmplayer
-
-You should now be able to run websim:
-
-```
-cd websim
-docker/start.sh
-```
-
-Then, go to http://localhost:8080, select a sign, and click the Development tab. It will show a message that it's trying to connect to a websocket. Start pgmplayer in development mode:
-
-```
-python -m pgmplayer.development
-```
-
-The message in websim should now turn green and say that it is connected. Back in the terminal, you will be asked to select a sequence, and when you do, it will start playing in websim. You should be able to edit the Kotlin file for the sequence (in `generator/src/kotlin/darkness/generator/scripts/uka23`), and when you run it again in pgmplayer, the change should be picked up.
-
-## Quickstart
-
-This is an alternative way to run websim and the generator, if you are only going to make sequences but not develop code for the generator itself or for websim.
-
-- Open the browser based simulator in Google Chrome:
-  - [https://uka.saltvedt.tech](https://uka.saltvedt.tech)
-- To access the secret signs you must authenticate in the upper right part of the web page.
-- Click the sign you want to work with
-  - A 3D model with the sign will show up. 
-- Click on the "Development" tab in the tabbed panel on the bottom of the page. 
-  - The panel will contain the current connection status to the sequence generation software.
-- If this is the first time you are running the simulator, you need to build the docker container: `docker build -t ghcr.io/lysreklamen/publicpkg/devserver:latest .`
-- Start the development docker container:
--- On Linux/Mac: open a terminal, go to the Darkness folder (probably `cd ~/darkness-21`), and run `./start-dev.sh`
--- On Windows: open a terminal (Start -> `cmd`), go to the Darkness folder (probably `cd "%USERPROFILE%\darkness-21"`). You could run `start-dev.bat`, but you probably want to run `create-container.bat` one time and then `start-container.bat` every time you want to run the container; this will save startup time.
-- The development panel should show that a connection to the sequence generation software has been established.
-- Follow the instructions in the terminal.
-
 
 
 ## Developing sequences
@@ -260,16 +199,3 @@ In `generator/src/kotlin/darkness/generator/scripts/uka21/BaseScript.kt` (not to
 
 If you want to understand Kotlin more thoroughly and you have a Python background (from having taken ITGK at NTNU), check out https://khan.github.io/kotlin-for-python-developers/.
 
-
-
-## GitHub organization setup
-
-Our GitHub _organization_ is called [Lysreklamen](https://github.com/Lysreklamen). All current volunteers are members, plus all previous ones back to when we started using GitHub. When starting to prepare for a new UKA, review the [organization member list](https://github.com/orgs/Lysreklamen/people) and make sure that only a small number of current volunteers have the Owner membership level (these will be admins of the entire organization). In order to ensure that the private repositories that contain the secret UKEname are only available to this year's volunteers, we define a new _team_ each year and add just that year's volunteers as members. The 2025 team is called [Lysreklamen2025](https://github.com/orgs/Lysreklamen/teams/lysreklamen2025), and [it is given the _Maintain_ role for the darkness-25 repository](https://github.com/orgs/Lysreklamen/teams/lysreklamen2025/repositories) (and any other 2025-specific repositories that we might create) - this is how the members of the team get access to the secret repositories.
-
-
-
-## Data flow diagram
-
-This diagram shows the main components of Darkness, and how the data flows through the system and eventually turns into electrical power for the bulbs:
-
-![](dataflow.svg)
