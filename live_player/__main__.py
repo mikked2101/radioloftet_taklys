@@ -6,7 +6,7 @@ import serial
 import colorsys
 
 DMX_SERIAL_PORT = '/dev/serial/by-id/usb-Omega_Verksted_USB-_DMX_0-if00'
-ESP32_SERIAL_PORT = '/dev/serial/by-id/usb-Espressif_USB_JTAG_serial_debug_unit_20:6E:F1:09:7E:F0-if00'
+ESP32_SERIAL_PORT = '/dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0'
 
 def main():
     dmx = OVDMXOutput(DMX_SERIAL_PORT)
